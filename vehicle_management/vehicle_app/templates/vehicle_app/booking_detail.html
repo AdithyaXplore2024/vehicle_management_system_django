@@ -1,0 +1,12 @@
+{% extends 'vehicle_app/base.html' %}
+{% block content %}
+<h2>Booking Details</h2>
+<ul>
+    <li><strong>Date:</strong> {{ booking.date }}</li>
+    <li><strong>Vehicle_number:</strong> {{ booking.vehicle_number }}</li>
+    <li><strong>Driver_name:</strong> {{ booking.driver_name }}</li>
+    <li><strong>Pickup_location:</strong> {{ booking.pickup_location }}</li>
+    <li><strong>Drop_location:</strong> {{ booking.drop_location }}</li>
+</ul>
+<a class="button" href="{% url 'booking_history' %}">Back to List</a>
+{% endblock %}

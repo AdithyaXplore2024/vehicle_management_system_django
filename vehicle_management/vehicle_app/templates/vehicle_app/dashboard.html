@@ -1,0 +1,110 @@
+{% extends 'vehicle_app/base.html' %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vehicle Management Dashboard</title>
+  <style>
+   
+    .container {
+      padding: 2rem;
+    }
+    h2 {
+      margin-bottom: 1rem;
+    }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 {
+      margin: 0.5rem 0;
+      color: #2c3e50;
+    }
+    .actions, .alerts {
+      margin-top: 2rem;
+    }
+    .section-title {
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #34495e;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Vehicle Management System Dashboard</h1>
+</header>
+
+<div class="container">
+  <h2 style="font-size: 35px;">Dashboard</h2>
+  <p style="font-size: 25px;">Welcome to the Vehicle Management Dashboard. Use the options below to monitor and manage vehicles, drivers, and bookings.</p>
+  <img src="{% static 'images/v 1.jpg' %}" alt="Honda Bike" style="width: 100%; height: 600px; object-fit: cover;">
+  <br>
+  <br>
+  <div class="card-container">
+    <div class="card">
+      <h3 style="font-size: 25px;">Total Vehicles</h3>
+      <p>120</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size: 25px;">Available Vehicles</h3>
+      <p>85</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size: 25px;">Total Drivers</h3>
+      <p>40</p>
+    </div>
+    <div class="card">
+      <h3
+      style="font-size: 25px;">Active Bookings</h3>
+      <p>15</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size: 25px;">Completed Rides</h3>
+      <p>1080</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size: 25px;">Pending Feedback</h3>
+      <p>7</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="section-title" style="font-size: 35px;">Quick Actions</div>
+    <ul>
+      <li style="font-size: 25px;">Add New Vehicle</li>
+      <li style="font-size: 25px;">Add New Bookings</li>
+      <li style="font-size: 25px;">Assign Driver to Vehicle</li>
+      <li style="font-size: 25px;">Approve Booking Requests</li>
+    </ul>
+  </div>
+
+  <img src="{% static 'images/v 2.jpg' %}" alt="Honda Bike" style="width: 100%; height: 600px; object-fit: cover;">
+
+  
+    
+
+</body>
+</html>
+
+{% endblock %}

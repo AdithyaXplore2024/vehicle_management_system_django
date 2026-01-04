@@ -1,0 +1,9 @@
+{% extends 'vehicle_app/base.html' %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="button">Save</button>
+</form>
+{% endblock %}

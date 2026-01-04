@@ -1,0 +1,43 @@
+{% extends 'vehicle_app/base.html' %}
+{% block content %}
+
+<h2>Search Vehicle</h2>
+
+<form method="POST" action="{% url 'search_vehicle' %}">
+    {% csrf_token %}
+    <input type="text" name="registration_number" placeholder="Registration Number">
+    <input type="text" name="model" placeholder="Model">
+    <button type="submit">Search</button>
+</form>
+
+{% if vehicles %}
+    <h3>Results</h3>
+    <table border="1">
+        <tr>
+            <th>Registration Number</th>
+            <th>Model</th>
+            <th>Manufacturer</th>
+            <th>Year</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+        {% for vehicle in vehicles %}
+        <tr>
+            <td>{{ vehicle.registration_number }}</td>
+            <td>{{ vehicle.model }}</td>
+            <td>{{ vehicle.manufacturer }}</td>
+            <td>{{ vehicle.year }}</td>
+            <td>{{ vehicle.capacity }}</td>
+            <td>
+                <a href="{% url 'vehicle_detail' vehicle.id %}">View</a> |
+                <a href="{% url 'vehicle_update' vehicle.id %}">Edit</a> |
+                <a href="{% url 'vehicle_delete' vehicle.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% elif request.method == 'POST' %}
+    <p>No vehicle results found.</p>
+{% endif %}
+
+{% endblock %}

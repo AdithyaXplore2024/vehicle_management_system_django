@@ -1,0 +1,12 @@
+{% extends 'vehicle_app/base.html' %}
+{% block content %}
+<h2>Vehicle Details</h2>
+<ul>
+    <li><strong>Registration Number:</strong> {{ vehicle.registration_number }}</li>
+    <li><strong>Model:</strong> {{ vehicle.model }}</li>
+    <li><strong>Manufacturer:</strong> {{ vehicle.manufacturer }}</li>
+    <li><strong>Year:</strong> {{ vehicle.year }}</li>
+    <li><strong>Capacity:</strong> {{ vehicle.capacity }}</li>
+</ul>
+<a class="button" href="{% url 'vehicle_list' %}">Back to List</a>
+{% endblock %}

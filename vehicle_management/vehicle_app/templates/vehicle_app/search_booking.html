@@ -1,0 +1,43 @@
+{% extends 'vehicle_app/base.html' %}
+{% block content %}
+
+<h2>Search Booking</h2>
+
+<form method="POST" action="{% url 'search_booking' %}">
+    {% csrf_token %}
+    <input type="text" name="vehicle_number" placeholder="Vehicle Number">
+    <input type="text" name="driver_name" placeholder="Driver Name">
+    <button type="submit">Search</button>
+</form>
+
+{% if bookings %}
+    <h3>Results</h3>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Vehicle Number</th>
+            <th>Driver Name</th>
+            <th>Pickup Location</th>
+            <th>Drop Location</th>
+            <th>Actions</th>
+        </tr>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.date }}</td>
+            <td>{{ booking.vehicle_number }}</td>
+            <td>{{ booking.driver_name }}</td>
+            <td>{{ booking.pickup_location }}</td>
+            <td>{{ booking.drop_location }}</td>
+            <td>
+                <a href="{% url 'booking_detail' booking.id %}">View</a> |
+                <a href="{% url 'booking_update' booking.id %}">Edit</a> |
+                <a href="{% url 'booking_delete' booking.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% elif request.method == 'POST' %}
+    <p>No booking results found.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'vehicle_app/base.html' %}
+{% block content %}
+<h2>Vehicle List</h2>
+<a class="button" href="{% url 'vehicle_add' %}">Add New Vehicle</a>
+<table>
+    <tr>
+        <th>Reg No</th>
+        <th>Model</th>
+        <th>Manufacturer</th>
+        <th>Year</th>
+        <th>Capacity</th>
+        <th>Actions</th>
+    </tr>
+    {% for vehicle in vehicles %}
+    <tr>
+        <td>{{ vehicle.registration_number }}</td>
+        <td>{{ vehicle.model }}</td>
+        <td>{{ vehicle.manufacturer }}</td>
+        <td>{{ vehicle.year }}</td>
+        <td>{{ vehicle.capacity }}</td>
+        <td>
+            <a href="{% url 'vehicle_detail' vehicle.id %}">View</a> |
+            <a href="{% url 'vehicle_update' vehicle.id %}">Edit</a> |
+            <a href="{% url 'vehicle_delete' vehicle.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

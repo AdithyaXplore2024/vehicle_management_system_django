@@ -1,0 +1,52 @@
+{% extends 'vehicle_app/base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+<h2 style="font-size:30px">About Our Vehicles</h2>
+<p style="font-size:25px">We offer a diverse range of bikes and cars to meet various transportation needs. Here's a closer look at some of our featured vehicles:</p>
+
+<div class="main">
+  
+<div class="honda" style="background-color:white;display:flex">
+  <img src="{% static 'images/v 4.jpg' %}" alt="Honda Bike" style="height:300px;padding-top:3px;padding-left:3px;padding-bottom:3px">
+  <div class="hondas">
+  <h3 style="padding-left:50px;font-size:30px">Honda Bike</h3>
+      <p style="padding-left:50px; font-size:30px">Honda bikes are built for durability, comfort, and smooth urban travel.<br>A perfect choice for daily commuting.</p>
+  </div>
+</div>
+<br>
+<div class="yamaha" style="background-color:white;display:flex">
+  <img src="{% static 'images/v 5.jpg' %}" alt="Yamaha Bike" style="height:300px;padding-top:3px;padding-left:3px;padding-bottom:3px;width:432px;">
+  <div class="yamahas">
+  <h3 style="padding-left:50px;font-size:30px">Yamaha Bike</h3>
+      <p style="padding-left:50px; font-size:30px">With powerful engines and a sporty design, <br> Yamaha bikes are ideal for riders who enjoy speed and control...</p>
+  </div>
+</div>
+<br>
+<div class="tvs" style="background-color:white;display:flex">
+  <img src="{% static 'images/v 8.jpg' %}" alt="TVS Bike" style="height:300px;padding-top:3px;padding-left:3px;padding-bottom:3px;width:432px;">
+  <div class="tvss">
+  <h3 style="padding-left:50px;font-size:30px">TVS Bike</h3>
+      <p style="padding-left:50px; font-size:30px">TVS bikes are well known for their excellent mileage and affordability,<br> great for budget-friendly transportation.</p>
+  </div>
+</div>
+<br>
+<div class="mahendra" style="background-color:white;display:flex">
+  <img src="{% static 'images/v 7.jpg' %}" alt="Mahendra Car" style="height:300px;padding-top:3px;padding-left:3px;padding-bottom:3px;width:432px;">
+  <div class="mahendras">
+  <h3 style="padding-left:50px;font-size:30px">Mahendra Car</h3>
+      <p style="padding-left:50px; font-size:30px">Mahendra cars offer ruggedness and power, <br>making them ideal for family trips and off-road driving experiences</p>
+  </div>
+</div>
+<br>
+<div class="suzuki" style="background-color:white;display:flex">
+  <img src="{% static 'images/v 6.jpg' %}" alt="Suzuki Car" style="height:300px;padding-top:3px;padding-left:3px;padding-bottom:3px;width:600px;">
+  <div class="suzukis">
+  <h3 style="padding-left:50px;font-size:30px">Suzuki Car</h3>
+      <p style="padding-left:50px; font-size:30px">Suzuki cars combine style, economy, and agility—perfect for daily urban driving and weekend getaways.</p>
+  </div>
+</div>
+</div>
+{% endblock %}
